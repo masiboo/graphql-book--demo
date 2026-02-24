@@ -1,0 +1,37 @@
+type Author {
+    id: ID!
+    name: String!
+    email: String!
+    books: [Book]
+}
+
+type Book {
+    id: ID!
+    title: String!
+    isbn: String!
+    price: Float!
+    author: Author!
+}
+
+type Query {
+    # Book queries
+    books: [Book]
+    bookById(id: ID!): Book
+    # queries by max price
+    booksByPrice(maxPrice: Float!): [Book]
+
+
+    # Author queries
+    authors: [Author]
+    authorById(id: ID!): Author
+}
+
+
+type Mutation {
+    # Book mutations
+    createBook(title: String!, isbn: String!, price: Float!, authorId: ID!): Book
+    deleteBook(id: ID!): Boolean
+    
+    # Author mutations
+    createAuthor(name: String!, email: String!): Author
+}

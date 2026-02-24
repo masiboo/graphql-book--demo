@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: book-demo
+  
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:localhost}:5432/bookdb
+    username: ${POSTGRES_USER:bookuser}
+    password: ${POSTGRES_PASSWORD:bookpass}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  graphql:
+    graphiql:
+      enabled: true
+    path: /graphql
+
+logging:
+  level:
+    org.springframework.web: INFO
+    org.hibernate.SQL: DEBUG
